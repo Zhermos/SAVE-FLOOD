@@ -1,49 +1,168 @@
-# SAFE-FLOOD - ระบบสนับสนุนออฟไลน์ยามอุทกภัย (เขตบางพลัด)
+<div align="center">
 
-แอปพลิเคชันเว็บแบบ Single Pageที่ออกแบบมาเพื่อช่วยเหลือและเตรียมความพร้อมในการอพยพผู้ประสบภัยน้ำท่วมในเขตบางพลัด ทำงานได้สมบูรณ์แบบ 100% แม้อยู่ในสถานะออฟไลน์ (Offline) สัญญาณอินเทอร์เน็ตล่ม หรือไฟฟ้าหลักดับทั้งหมด
+# SAFE-FLOOD (SAVE-FLOOD)
 
----
+**Mobile-first offline-resilient flood response web app for Bang Phlat District, Bangkok — featuring Online/Offline OLED Crisis mode switching, a 13-chapter searchable survival manual, simulated Mesh Radio chat, live GPS/weather telemetry, and a Morse SOS beacon.**
 
-## จุดเด่นของโครงการ 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2DD4BF?style=flat-square&logo=github&logoColor=white)](https://zhermos.github.io/SAVE-FLOOD/)
+[![HTML5](https://img.shields.io/badge/HTML5-Mobile_First_SPA-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-CDN-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Offline Manual](https://img.shields.io/badge/Survival_Manual-13_Chapters-F59E0B?style=flat-square)](#13-chapter-offline-survival-manual)
 
-1. **ระบบสลับสถานะเครือข่ายแบบเรียลไทม์ (Online/Offline Toggle with Loading Handshake)**
-   * จำลองขั้นตอนการเจรจาสัญญาณกับดาวเทียม (Grid Connect) หรือการสับเปลี่ยนมาใช้แบตเตอรี่และคลื่นวิทยุสำรอง (Crisis Disconnect) พร้อมแอนิเมชัน Handshake หน่วงเวลา 800ms เพื่อความสมจริงในการจับคลื่นสัญญาณ
-   * ปรับเปลี่ยนรูปแบบ UI และชุดสีตามสถานะเครือข่ายโดยอัตโนมัติ (Online = ธีมส้ม/น้ำเงินพรีเมียม, Offline = ธีมเหลืองสะท้อนแสง/ดำ OLED เพื่อประหยัดพลังงานโทรศัพท์)
+<p>
+  <a href="https://zhermos.github.io/SAVE-FLOOD/">Live Demo</a> &middot;
+  <a href="#overview">Overview</a> &middot;
+  <a href="#architecture">Architecture</a> &middot;
+  <a href="#quick-start">Quick Start</a> &middot;
+  <a href="#deployment">Deployment</a> &middot;
+  <a href="#testing">Testing</a> &middot;
+  <a href="#limitations">Limitations</a> &middot;
+  <a href="#references">References</a>
+</p>
 
-2. **ระบบเนวิเกชันแบบยืดหยุ่น (Adaptive Bottom Navigation)**
-   * **โหมดออนไลน์ (Online)**: ซ่อนแถบเมนูด้านล่างทั้งหมดเพื่อให้ผู้ใช้จดจ่อกับข้อมูลสภาพน้ำ แผนที่ และสถานะทางอากาศที่สดใหม่จาก API ภายนอกได้อย่างเต็มตา
-   * **โหมดออฟไลน์ (Offline)**: แสดงแถบนำทางด่วนด้านล่างเพื่อเข้าถึง "ห้องแชทช่วยเหลือรวมศูนย์" ทันที
+</div>
 
-3. **แผงแชทช่วยเหลือและค้นหาคู่มือรวมศูนย์ (Unified Command Chat Center)**
-   * รวบรวมแผง "ค้นหาคู่มือออฟไลน์" และ "วิทยุเพื่อนบ้าน (Mesh Chat)" ไว้บนหน้าจอเดียวกัน ช่วยลดความยุ่งยากในสถานการณ์ฉุกเฉิน
-   * ย้ายปุ่มทางลัดหมวดหมู่คู่มือ ( ปฐมพยาบาล,  อพยพ,  ไฟฟ้า,  น้ำ/สุขา,  เบอร์ติดต่อ) มาไว้ที่ขอบล่างของหน้าจอเพื่อให้กดได้ง่ายและปลอดภัยด้วยนิ้วโป้งเพียงข้างเดียว (Thumb-Friendly Design)
-
-4. **คู่มือออฟไลน์แบบละเอียด 13 บทปฏิบัติการจริง (13-Chapter Offline Survival Manual)**
-   * คลังความรู้ภาษาไทยเพื่อช่วยชีวิตตนเองและคนรอบข้างในสถานการณ์จริงที่ไม่มีเน็ต
-   * ระบบค้นหาอัจฉริยะ (Advanced Synonym Router) สามารถพิมพ์ข้อความค้นหาด้วยคำพ้อง, คำทับศัพท์ภาษาอังกฤษ, ตัวเลข หรือกรณีพิมพ์ผิดบางส่วน (เช่น คอนแทค, cpr, เบรกเกอร์, งู, โรงพยาบาล) พร้อมระบบแนะนำคำค้นหาเมื่อไม่พบข้อมูล
-
-5. **ระบบจำลองสัญญาณวิทยุเพื่อนบ้าน (Simulated Local Mesh Network)**
-   * คุยกับเพื่อนบ้านรอบข้างจำลองระยะส่งสัญญาณ 350 เมตรผ่านเทคโนโลยี Wi-Fi Direct / Bluetooth โดยไม่ต้องพึ่งเครือข่ายโทรศัพท์หลัก
-   * มีระบบ **"ปักหมุดข้อความเตือนภัย (Mesh Pinned Alert Board)"** ที่ผู้ใช้สามารถแตะปักหมุดข่าวสำคัญจากเพื่อนบ้านขึ้นแผงเตือนภัยหลักสีแดงด้านบนได้ทันที
-
-6. **แผนที่จำลองออฟไลน์ในตัว (Self-Contained Vector Map)**
-   * ใช้ภาพแผนที่เวกเตอร์ในรูปแบบ SVG ความละเอียดสูง แสดงแม่น้ำเจ้าพระยาและโครงสร้างถนนเขตบางพลัดโดยตรงจากตัวเครื่อง ไม่เกิดปัญหาแผนที่กลายเป็นสีเทาเนื่องจากโหลดภาพดาวเทียมไม่ได้
-   * รองรับการซูมแผนที่เชิงโต้ตอบ (Zoom + / -) ขยายส่องจุดอันตรายไฟฟ้ารั่วที่ปากซอยจรัญฯ 75 หรือดูศูนย์อพยพหลักวัดอาวุธฯ ได้อย่างคมชัด
-   * ระบบหมุดเตือนไฟฟ้ารั่วแบบคลื่นสัญญาณ 2 ชั้นและหมุดศูนย์อพยพส่งเรดาร์แบบ Ping ต่อเนื่อง
-
-7. **ระบบส่งสัญญาณ SOS Morse Code (Emergency SOS Morse Beacon)**
-   * ปุ่มเปิดใช้งาน SOS Beacon ขนาดใหญ่แบบไม่มีฝาครอบเพื่อความรวดเร็วในการแตะขอความช่วยเหลือฉุกเฉินทางอากาศหรือทางเรือ
-   * ส่งสัญญาณผ่านหน้าจอกะพริบขาว-ดำสลับกัน และพัลส์ไฟฉาย LED (LED Cam Flash Simulation) ถอดรหัสสัญญาณสากลมอร์ส `· · · - - - · · ·` (S-O-S)
-   * สามารถกดยกเลิกและกลับมาหน้าแดชบอร์ดได้ทันทีด้วยการแตะจุดใดก็ได้บนหน้าจอ
+> [!IMPORTANT]
+> **Disaster-Preparedness Simulation Prototype (Bang Phlat District, Bangkok / เขตบางพลัด).**
+> The Peer-to-Peer **Mesh Chat** and satellite/radio handshake transitions are client-side simulations demonstrating decentralized **MANET** disaster-communication concepts. For real zero-infrastructure emergencies, install dedicated native mesh apps such as **Briar** or **Bridgefy** in advance.
 
 ---
 
-##  วิทยุเพื่อนบ้าน (Mesh Chat) ทำงานอย่างไรในชีวิตจริง?
+## Overview
 
-ระบบ **Mesh Chat** ที่จำลองขึ้นในแอปนี้ อิงหลักการทำงานของ **Decentralized Mobile Ad-Hoc Network (MANET)**:
-* **ไม่ต้องใช้เสาสัญญาณหลัก**: เมื่อเสาสัญญาณมือถือล่มและสายเคเบิลอินเทอร์เน็ตขาด โทรศัพท์แต่ละเครื่องจะใช้เสาสัญญาณในตัว (Wi-Fi และ Bluetooth Low Energy) ส่งข้อความหากันตรงๆ (Peer-to-Peer)
-* **การกระโดดข้ามพิกัด (Multi-hop routing)**: หากคุณอยู่ห่างจากศูนย์กู้ภัยเกิน 350 เมตร ข้อความของคุณจะถูกส่งไปหาโทรศัพท์เพื่อนบ้านที่อยู่ใกล้กว่า และส่งต่อไปยังเครื่องถัดไปเรื่อยๆ จนถึงตัวศูนย์กู้ภัยโดยมีระบบเข้ารหัสความปลอดภัย
-* **ซอฟต์แวร์แนะนำยามเกิดภัยพิบัติจริง**: ในการใช้งานจริง แนะนำดาวน์โหลดแอปพลิเคชันอย่าง **Briar** หรือ **Bridgefy** ติดเครื่องไว้ล่วงหน้า เนื่องจากสามารถใช้งานพูดคุยออฟไลน์แบบ Mesh Network ได้ทันทีผ่านการเปิด Bluetooth/Wi-Fi บนมือถือ
+**SAFE-FLOOD** (hosted under repository `SAVE-FLOOD`) is a mobile-first Thai flood-response single-page application built for residents of **Bang Phlat District, Bangkok**. It demonstrates continuous emergency usability across two operating modes—an **Online Telemetry Mode** (live weather, water-level dashboard, and GPS evacuation distance tracking) and an **Offline Crisis Mode** (high-contrast yellow/black OLED battery-saving UI with adaptive bottom navigation, a **13-chapter local survival manual** powered by a Thai/English synonym router, simulated **Neighborhood Mesh Radio**, and an **International Morse SOS Beacon**).
+
+> **Live Demo:** [https://zhermos.github.io/SAVE-FLOOD/](https://zhermos.github.io/SAVE-FLOOD/)
+
+### Key Features
+
+- **Online / Offline Network Mode Switcher (800 ms Handshake):** Simulates switching between Grid Connect (orange/blue theme displaying weather and water-level cards) and Crisis Disconnect (high-contrast yellow/black OLED battery-saving theme).
+- **Adaptive Bottom Navigation:** Hides the bottom bar in Online mode so users focus on live dashboard telemetry, and surfaces quick thumb-friendly navigation (`view-dashboard`, `view-chat`) in Offline Crisis mode.
+- **Unified Command Chat Center:** Merges the **Offline Survival Manual Search** and simulated **Mesh Radio Feed** into a single mobile screen with one-thumb category shortcuts and pinned messages (`pinMeshMessage`).
+- **13-Chapter Offline Survival Manual (`chatbotDatabase`):** Practical Thai emergency protocols with a synonym/partial-keyword router (`matchesKeywords`) accepting Thai phrases, English terms (e.g., `cpr`, `breaker`, `gas`), and fallback suggestions.
+- **Live GPS & WMO Weather Telemetry:** Uses browser Geolocation with Haversine distance calculation (`getHaversineDistance`) and fetches live weather conditions decoded via `getWMOWeatherDescription`.
+- **International Morse SOS Beacon:** One-tap full-screen strobe and simulated LED torch pulse transmitting `· · · — — — · · ·` (S-O-S) via `playMorsePattern()`, cancellable by tapping anywhere or pressing `Escape`.
 
 ---
 
+## Table of Contents
+
+- [Overview](#overview)
+  - [Key Features](#key-features)
+- [Architecture](#architecture)
+  - [13-Chapter Offline Survival Manual](#13-chapter-offline-survival-manual)
+  - [Project Structure](#project-structure)
+- [Quick Start](#quick-start)
+- [Deployment](#deployment)
+- [Testing](#testing)
+- [Security & Privacy Notes](#security--privacy-notes)
+- [Limitations](#limitations)
+- [References](#references)
+- [Author](#author)
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["Online / Offline Toggle (800 ms Handshake)"] --> B["view-dashboard (Telemetry, GPS Haversine, Weather)"]
+    A --> C["view-chat (Unified Command Chat Center)"]
+    B --> D["SOS Morse Beacon (Screen Strobe + Flash Sim)"]
+    C --> E["Synonym & Keyword Router (matchesKeywords)"]
+    E --> F["13-Chapter Local Manual (chatbotDatabase)"]
+    C --> G["Simulated Mesh Radio Feed (escapeHTML + Pin)"]
+```
+
+### 13-Chapter Offline Survival Manual
+
+| Category | Module Keys (`chatbotDatabase`) | Chapters |
+| :--- | :--- | :---: |
+| First Aid | `first-aid-shock`, `first-aid-wounds`, `first-aid-bites`, `first-aid-cpr` | `4` |
+| Evacuation | `evac-swiftwater`, `evac-bag`, `evac-center` | `3` |
+| Electrical & Gas Safety | `safety-breaker`, `safety-gas` | `2` |
+| Living & Sanitation | `living-water`, `living-waste` | `2` |
+| Emergency Contacts | `contacts-national`, `contacts-local` | `2` |
+| **Total** | **Locally embedded in `app.js`** | **`13`** |
+
+### Project Structure
+
+```text
+.
+├── index.html          # Mobile-first layout (view-dashboard, view-chat, SOS overlay, mode toggle)
+├── app.js              # 13-chapter manual, synonym router, GPS/Haversine, WMO weather, SOS Morse, Mesh sim
+├── styles.css          # Theme transitions (Online vs. Offline OLED), glow cards & responsive rules
+└── README.md
+```
+
+---
+
+## Quick Start
+
+### Prerequisites
+
+- Modern web browser (desktop DevTools mobile viewport e.g. `390×844` or mobile browser recommended)
+- Local HTTP server or HTTPS origin (required by browsers for the **Geolocation API**)
+
+### Run Locally
+
+```bash
+git clone https://github.com/Zhermos/SAVE-FLOOD.git
+cd SAVE-FLOOD
+python -m http.server 8080
+```
+
+Open `http://localhost:8080` in your browser.
+
+---
+
+## Deployment
+
+- **GitHub Pages *(active)*:** Deployed directly from `main` with zero build step — live at [https://zhermos.github.io/SAVE-FLOOD/](https://zhermos.github.io/SAVE-FLOOD/).
+- **Vercel / Netlify / Cloudflare Pages:** Connect the repository with no build command and publish root `.`.
+- **True Offline PWA Upgrade Path:** To support cold launches with zero internet signal, self-host Tailwind CSS / Font Awesome assets and add a **Web App Manifest** plus a **Service Worker** caching `index.html`, `styles.css`, and `app.js`.
+
+---
+
+## Testing
+
+No automated test runner is configured in this repository. Run this mobile-first QA checklist after edits:
+
+| Check | Expected Result |
+| :--- | :--- |
+| Online ↔ Offline toggle | Plays 800 ms handshake, switches palette to OLED Crisis theme, and reveals adaptive bottom navigation |
+| Synonym manual search | Queries such as `cpr`, `เบรกเกอร์`, `งู`, `แก๊ส`, and `power` resolve to the matching chapters across all 13 entries |
+| Mesh Chat & XSS safety | Sending messages appends safely via `escapeHTML()` and allows message pinning (`pinMeshMessage`) |
+| SOS Morse Beacon | Triggers `· · · — — — · · ·` strobe cleanly and exits immediately on tap or `Escape` key |
+| GPS & Weather handling | Gracefully handles granted and denied Geolocation permissions and updates Haversine distances |
+
+---
+
+## Security & Privacy Notes
+
+- **HTML Escaping:** User-entered Mesh Chat strings pass through `escapeHTML()` before DOM insertion to mitigate XSS injection.
+- **Location Privacy:** GPS coordinates retrieved via `startGPSTracking()` are used client-side for Haversine distance computation and weather fetches.
+
+---
+
+## Limitations
+
+1. **Simulated Mesh Networking:** Web browsers cannot natively create Bluetooth/Wi-Fi peer-to-peer MANET meshes; Mesh Chat is an interactive UI simulation.
+2. **CDN Assets Without Service Worker:** Although the 13-chapter manual database is stored directly in `app.js`, external CDN styling (`tailwindcss`, `font-awesome`, Google Fonts) is loaded over the network unless cached or self-hosted.
+3. **Device Torch Hardware Access:** Full LED camera flash pulsing is simulated visually on-screen due to standard mobile browser API limitations.
+
+---
+
+## References
+
+1. ITU-R M.1677-1. *International Morse Code* (`SOS`: `· · · — — — · · ·`).
+2. World Meteorological Organization (WMO). *Weather Interpretation Codes (WW).*
+3. [Briar](https://briarproject.org/) & [Bridgefy](https://bridgefy.me/) — real-world Bluetooth/Wi-Fi mesh messaging applications for disaster scenarios.
+4. Department of Disaster Prevention and Mitigation (DDPM), Thailand — Emergency Hotline `1784`.
+
+---
+
+## Author
+
+**Zhermos** — [github.com/Zhermos](https://github.com/Zhermos)
